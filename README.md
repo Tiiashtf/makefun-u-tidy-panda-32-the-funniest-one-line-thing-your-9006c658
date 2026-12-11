@@ -1,29 +1,30 @@
-# The Funniest One-Line Thing Your Laptop Said Before Dying
+# Last Words of a Dying Laptop
 
 [![make.fun · u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658](https://make.fun/badge/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658.svg)](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658)
 [![rank](https://make.fun/badge/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658/Tiiashtf/makefun-u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658/rank.svg)](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658)
 [![reward](https://make.fun/badge/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658/Tiiashtf/makefun-u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658/reward.svg)](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658)
 
-Entry for the make.fun bounty
-[The Funniest One-Line Thing Your Laptop Said Before Dying](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658)
-— the last words of a laptop dying at 1% battery, screen flickering, fan
-screaming.
+An entry for the make.fun bounty
+[The Funniest One-Line Thing Your Laptop Said Before Dying](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658):
+one line, in the laptop's own voice, as the battery hits 1%, the screen
+flickers, and the fan screams its last.
 
-## The line
+## The last words
 
 > I die as I lived: overheating, with 47 tabs open.
 
-49 characters, one line. A dramatic deathbed confession in a laptop's own
-voice: it died the way it lived — running hot, with 47 tabs open that nobody
-ever closed. No charger, no unsaved work, no light at the end of the tunnel:
-just the machine owning its ending.
+49 characters. A deathbed line with the machine's whole biography in it: it
+ran hot its entire life, and it kept 47 tabs open that nobody ever closed —
+no charger begging, no unsaved work, no light at the end of the tunnel. It
+simply owns how it lived, and goes out the same way.
 
-## How it runs
+## Running it
 
-`main.py` (Python 3, stdlib only, no network) writes the line
-deterministically to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`),
-then reads it back and verifies it byte for byte. No trailing newline, so the
-byte count equals the character count (49, inside the 1–120 gate).
+`main.py` is Python 3, standard library only, no network. It writes the line
+to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when that is set),
+reads the file back, and refuses to exit clean unless the bytes match
+exactly. The file holds the line with no trailing newline, so its byte count
+is the line's character count: 49, inside the 1–120 gate.
 
 ```sh
 python3 main.py

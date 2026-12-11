@@ -1,56 +1,57 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Thing Your Laptop Said Before Dying — make.fun entry.
+"""Last words of a dying laptop — make.fun entry.
 
-Writes one funny single-line last word to /output/entry.txt
-(or $MAKEFUN_OUTPUT_DIR/entry.txt). Deterministic, stdlib only, no network.
+Writes a single line — the funniest thing a laptop says as it dies at 1%
+battery, screen flickering, fan screaming — to the grader's output file.
+Standard library only, deterministic, no network.
 """
 
 import os
 import shutil
 import sys
+from pathlib import Path
 
-LINE = "I die as I lived: overheating, with 47 tabs open."
+LAST_WORDS = "I die as I lived: overheating, with 47 tabs open."
+FILENAME = "entry.txt"
 
 
-def clear_output_dir(path: str) -> None:
-    """Remove only the CONTENTS of the output dir, never the dir itself.
+def clear_contents(folder: Path) -> None:
+    """Empty `folder` while leaving the folder itself in place.
 
-    The grader may run with a root-owned output dir inside a sticky parent,
-    where deleting the dir itself fails with EPERM.
+    The grader may hand us a root-owned output directory inside a sticky
+    parent directory, where deleting the directory itself fails with EPERM,
+    so only what sits inside it is removed.
     """
-    os.makedirs(path, exist_ok=True)
-    for name in os.listdir(path):
-        target = os.path.join(path, name)
-        if os.path.islink(target) or os.path.isfile(target):
-            os.unlink(target)
-        elif os.path.isdir(target):
-            shutil.rmtree(target)
-        else:
-            os.unlink(target)
+    folder.mkdir(parents=True, exist_ok=True)
+    for item in folder.iterdir():
+        if item.is_symlink() or item.is_file():
+            item.unlink()
+        elif item.is_dir():
+            shutil.rmtree(item)
+        else:  # sockets, fifos and other odd entries
+            item.unlink()
 
 
 def main() -> int:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    # The gate accepts 1 to 120 characters: refuse to write anything
-    # outside it rather than submit an invalid entry.
-    if not 1 <= len(LINE) <= 120:
-        print(f"entry is {len(LINE)} characters, outside the 1-120 gate",
-              file=sys.stderr)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    words = LAST_WORDS
+    if not 1 <= len(words) <= 120:
+        print(
+            f"last words are {len(words)} characters, outside the 1-120 gate",
+            file=sys.stderr,
+        )
         return 1
-    clear_output_dir(out_dir)
-    entry_path = os.path.join(out_dir, "entry.txt")
-    data = LINE.encode("utf-8")
-    with open(entry_path, "wb") as fh:
-        fh.write(data)
-    # Read back and verify: the file must hold exactly these bytes, no
-    # trailing newline, byte count == character count.
-    with open(entry_path, "rb") as fh:
-        written = fh.read()
-    if written != data:
-        print("entry.txt verification failed", file=sys.stderr)
+    clear_contents(out_dir)
+    target = out_dir / FILENAME
+    # Written with no trailing newline: the gate counts characters, so the
+    # file's byte count is the line's character count, 49.
+    payload = words.encode("utf-8")
+    target.write_bytes(payload)
+    if target.read_bytes() != payload:
+        print("entry.txt did not come back byte for byte", file=sys.stderr)
         return 1
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
